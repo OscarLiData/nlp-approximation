@@ -1,4 +1,4 @@
-# 📘 NLP Approximation — Expressivity and Stability
+# NLP Approximation — Expressivity and Stability
 
 This project explores a fundamental question in modern machine learning :
 
@@ -8,7 +8,7 @@ It is based on a research thesis investigating the link between approximation th
 
 ---
 
-## 🎯 Objective
+## Objective
 
 The goal is to analyze NLP models (such as BERT) as function approximators and to understand a key trade-off :
 
@@ -19,7 +19,7 @@ In short : **performance comes with fragility**.
 
 ---
 
-## 🧠 Core Idea
+## Core Idea
 
 NLP models operate on continuous vector representations called *embeddings*, rather than directly on words.
 
@@ -32,7 +32,7 @@ This local instability plays a key role in the behavior and robustness of modern
 
 ---
 
-## 🧪 Experiments
+## Experiments
 
 Three experiments illustrate this phenomenon :
 
@@ -47,7 +47,7 @@ Small perturbations are applied to embeddings, and changes in nearest neighbors 
 
 ---
 
-## 🔬 Interpretation
+## Interpretation
 
 These results reflect a fundamental theoretical insight :
 
@@ -58,7 +58,7 @@ This instability is therefore not only a training issue, but a structural proper
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 articles/ # research papers
 experiments/ # experimental scripts
 figures/ # generated figures
@@ -73,7 +73,7 @@ src/ # models and training code
 
 ---
 
-## ⚙️ Usage
+## Usage
 
 Install dependencies :
 pip install -r requirements.txt
@@ -91,7 +91,7 @@ make all
 
 ---
 
-## 📦 Main Dependencies
+## Main Dependencies
 
 - PyTorch  
 - Transformers (Hugging Face)  
@@ -102,7 +102,7 @@ make all
 
 ---
 
-## 🚀 Conclusion
+## Conclusion
 
 This project shows that :
 
