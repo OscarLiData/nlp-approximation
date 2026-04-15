@@ -1,111 +1,115 @@
-# NLP Approximation — Expressivity and Stability
+# Approximation en NLP — Expressivité et Stabilité
 
-This project explores a fundamental question in modern machine learning :
+Ce projet explore une question en apprentissage automatique au cœur de nombreux travaux, tant académiques qu’applicatifs :
 
-> Why are NLP models both highly expressive and surprisingly unstable ?
+Pourquoi les modèles de NLP, en particulier les architectures de type Transformers, combinent-ils une forte capacité d’approximation dans des espaces de grande dimension avec une instabilité locale des représentations, et comment cette propriété se manifeste-t-elle dans la structure et la robustesse des embeddings ?
 
-It is based on a research thesis investigating the link between approximation theory, embedding geometry, and robustness in NLP.
-
----
-
-## Objective
-
-The goal is to analyze NLP models (such as BERT) as function approximators and to understand a key trade-off :
-
-- more expressive models capture complex patterns  
-- but they are also more sensitive to small perturbations  
-
-In short : **performance comes with fragility**.
+Il s’inscrit dans le cadre d’un travail de recherche portant sur le lien entre théorie de l’approximation, géométrie des embeddings et robustesse des modèles de traitement du langage.
 
 ---
 
-## Core Idea
+## 🎯 Objectif
 
-NLP models operate on continuous vector representations called *embeddings*, rather than directly on words.
+L’objectif est d’analyser les modèles de NLP (comme BERT) en tant qu’approximateurs de fonctions, et de mettre en évidence un compromis fondamental :
 
-This allows discrete language to be processed in a continuous space.  
-However, this comes with a critical consequence :
+- des modèles plus expressifs capturent des structures complexes  
+- mais ils deviennent également plus sensibles aux perturbations  
 
-> the embedding space can be globally structured, yet locally unstable.
-
-This local instability plays a key role in the behavior and robustness of modern models.
+Je peux le formuler également ainsi : la performance s’accompagne d’une forme de fragilité.
 
 ---
 
-## Experiments
+## 💡 Idée centrale
 
-Three experiments illustrate this phenomenon :
+Les modèles de NLP manipulent des représentations vectorielles continues appelées *embeddings*, plutôt que des mots discrets.
 
-### 1. Expressivity vs Fragility
-A small neural network fails to approximate a complex function, while a larger one succeeds. However, the larger model is significantly more sensitive to small input perturbations.
-
-### 2. Geometry of Embeddings
-Using BERT embeddings, we compare PCA (linear) and UMAP (non-linear) projections. While the global structure remains organized, local neighborhoods are unstable.
-
-### 3. Adversarial Instability (BERT)
-Small perturbations are applied to embeddings, and changes in nearest neighbors are measured. Even minor perturbations lead to significant changes, revealing instability in semantic similarity.
+Cela permet de traiter le langage dans un espace continu. Cependant, cela implique que l’espace des embeddings peut être globalement structuré, mais localement instable.
 
 ---
 
-## Interpretation
+## 🧪 Expériences
 
-These results reflect a fundamental theoretical insight :
+Trois expériences illustrent ce phénomène :
 
-> there is an inherent trade-off between expressivity and stability.
-
-Highly expressive models create regions where small variations can produce large effects.  
-This instability is therefore not only a training issue, but a structural property of the models.
-
----
-
-## Project Structure
-articles/ # research papers
-experiments/ # experimental scripts
-figures/ # generated figures
-images/ # final visuals
-src/ # models and training code
-
-articles/ # research papers
-experiments/ # experimental scripts
-figures/ # generated figures
-images/ # final visuals
-src/ # models and training code
+### 1. Expressivité vs Fragilité
+Un petit réseau de neurones ne parvient pas à approximer une fonction complexe, tandis qu’un réseau plus large y parvient.  
+Cependant, ce dernier devient nettement plus sensible à de petites perturbations en entrée.
 
 ---
 
-## Usage
+### 2. Géométrie des embeddings
+À partir des embeddings de BERT, on compare des projections :
 
-Install dependencies :
+- PCA (linéaire)  
+- UMAP (non linéaire)  
+
+On observe que la structure globale reste cohérente, mais que les voisinages locaux sont instables.
+
+---
+
+### 3. Instabilité adversariale (BERT)
+De faibles perturbations sont appliquées aux embeddings, puis on mesure les changements dans les plus proches voisins.
+
+Résultat : même des perturbations minimes entraînent des modifications importantes, révélant une instabilité de la similarité sémantique.
+
+---
+
+## 🧠 Interprétation
+
+Ces observations traduisent une idée théorique profonde :
+
+> il existe un compromis intrinsèque entre expressivité et stabilité.
+
+Les modèles très expressifs créent des régions où de faibles variations en entrée produisent de grands effets en sortie.  
+Cette instabilité n’est donc pas uniquement liée à l’entraînement, mais constitue une propriété structurelle des modèles.
+
+---
+
+## 📁 Structure du projet
+articles/ # articles de recherche
+experiments/ # scripts expérimentaux
+figures/ # figures générées
+images/ # visuels finaux
+src/ # modèles et code d'entraînement
+
+
+---
+
+## ⚙️ Utilisation
+
+### Installation des dépendances
+
 pip install -r requirements.txt
 
-Run experiments manually :
+---
+
+## Exécution manuelle 
+
 python experiments/exp_expressivity.py
 python experiments/exp_geometry_embeddings.py
 python experiments/exp_adversarial.py
 
-Or using the Makefile :
+
+---
+
+## Via Makefile
+
 make expressivity
 make geometry
 make adversarial
 make all
 
----
-
-## Main Dependencies
-
-- PyTorch  
-- Transformers (Hugging Face)  
-- NumPy  
-- Matplotlib  
-- Scikit-learn  
-- UMAP  
 
 ---
 
-## Conclusion
+## 📦 Dépendances principales
 
-This project shows that :
 
-- NLP models act as high-dimensional function approximators  
-- their internal geometry strongly influences their behavior  
-- their instability is, to some extent, unavoidable  
+PyTorch
+Transformers (Hugging Face)
+NumPy
+Matplotlib
+Scikit-learn
+UMAP
+
+
